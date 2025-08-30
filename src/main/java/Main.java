@@ -32,6 +32,11 @@ public class Main {
         products.add(new Product("Field Stretcher", "Medical Supplies", 400));
         products.add(new Product("Combat Tourniquet", "Medical Supplies", 50));
 
+        Map<String, List<Product>> groupByCategories = products.stream()
+                .collect(Collectors.groupingBy(Product::category, Collectors.toList()));
 
+        for (var entry: groupByCategories.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
     }
 }
