@@ -40,7 +40,22 @@ public class Main {
                 System.out.println(category + " : " + productList));
         System.out.println("_".repeat(100));
 
+        System.out.println("Average price in each categorн:\n");
+        Map<String, Double> averagedPrice = products.stream()
+                .collect(Collectors.groupingBy(Product::category,
+                        Collectors.averagingDouble(Product::price)));
+        averagedPrice.forEach((categories, price) ->
+                System.out.printf("%-16s : %.2f$\n", categories, price));
+            /*
+            Average price in each category:
 
-        System.out.println();
+            Weapons          : 3116.67$
+            Medical Supplies : 175.00$
+            Uniform & Gear   : 666.67$
+            Vehicles         : 276666.67$
+            Communication    : 2766.67$
+             */
+        System.out.println("_".repeat(100));
+
     }
 }
