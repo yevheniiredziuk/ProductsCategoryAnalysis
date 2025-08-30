@@ -33,10 +33,14 @@ public class Main {
         products.add(new Product("Combat Tourniquet", "Medical Supplies", 50));
 
         Map<String, List<Product>> groupByCategories = products.stream()
-                .collect(Collectors.groupingBy(Product::category, Collectors.toList()));
+                .collect(Collectors.groupingBy(Product::category));
 
-        for (var entry: groupByCategories.entrySet()) {
-            System.out.println(entry.getKey() + ": " + entry.getValue());
-        }
+        System.out.println("Products grouped by categories:\n");
+        groupByCategories.forEach((category, productList) ->
+                System.out.println(category + " : " + productList));
+        System.out.println("_".repeat(100));
+
+
+        System.out.println();
     }
 }
