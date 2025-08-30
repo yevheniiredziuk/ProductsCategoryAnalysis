@@ -1,0 +1,37 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Product> products = new ArrayList<>();
+
+        // Weapons
+        products.add(new Product("Assault Rifle M4", "Weapons", 1200));
+        products.add(new Product("Sniper Rifle Horizon's Lord", "Weapons", 8000));
+        products.add(new Product("Combat Knife", "Weapons", 150));
+
+        // Uniform & Gear
+        products.add(new Product("Tactical Helmet", "Uniform & Gear", 600));
+        products.add(new Product("Bulletproof Vest", "Uniform & Gear", 1200));
+        products.add(new Product("Combat Boots", "Uniform & Gear", 200));
+
+        // Communication
+        products.add(new Product("Military Radio PRC-152", "Communication", 3500));
+        products.add(new Product("Satellite Phone", "Communication", 4500));
+        products.add(new Product("Signal Flare Gun", "Communication", 300));
+
+        // Vehicles
+        products.add(new Product("Armored Personnel Carrier", "Vehicles", 750000));
+        products.add(new Product("Military Jeep", "Vehicles", 55000));
+        products.add(new Product("Tactical Drone", "Vehicles", 25000));
+
+        // Medical Supplies
+        products.add(new Product("First Aid Kit", "Medical Supplies", 75));
+        products.add(new Product("Field Stretcher", "Medical Supplies", 400));
+        products.add(new Product("Combat Tourniquet", "Medical Supplies", 50));
+
+
+    }
+}
