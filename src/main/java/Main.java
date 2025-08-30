@@ -40,7 +40,7 @@ public class Main {
                 System.out.println(category + " : " + productList));
         System.out.println("_".repeat(100));
 
-        System.out.println("Average price in each categorн:\n");
+        System.out.println("Average price in each category:\n");
         Map<String, Double> averagedPrice = products.stream()
                 .collect(Collectors.groupingBy(Product::category,
                         Collectors.averagingDouble(Product::price)));
@@ -56,6 +56,12 @@ public class Main {
             Communication    : 2766.67$
              */
         System.out.println("_".repeat(100));
+
+        System.out.println("Find category with highest average price:\n");
+        averagedPrice.entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .ifPresentOrElse(max -> System.out.printf("%s : %.2f$",max.getKey(), max.getValue()),
+                        () -> System.out.println("No category with highest average price found") );
 
     }
 }
